@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广西工资合并工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌴 广西工资合并工具</h1>
+            <p class="subtitle">4 表输入 → 自动合并算工资 → 一键下载</p>
+        </header>
+
+        <main>
+            <!-- 客户信息 -->
+            <section class="form-section">
+                <h2>📋 工资信息</h2>
+                <div class="form-row">
+                    <label>
+                        <span>客户名称</span>
+                        <input type="text" id="customerName" placeholder="例：青岛广西分">
+                    </label>
+                    <label>
+                        <span>工资所属期</span>
+                        <input type="text" id="payPeriod" placeholder="例：2026-07">
+                    </label>
+                </div>
+            </section>
+
+            <!-- 4 个 Excel 上传 -->
+            <section class="form-section">
+                <h2>📁 上传 4 个数据源</h2>
+                <p class="hint">每个表必须是 Excel (.xlsx) 格式，第 1 列是员工编号</p>
+
+                <div class="upload-grid">
+                    <div class="upload-item" data-type="perf">
+                        <div class="upload-icon">💰</div>
+                        <div class="upload-label">业绩表</div>
+                        <input type="file" id="filePerf" accept=".xlsx">
+                        <div class="file-status" id="statusPerf">未选择</div>
+                    </div>
+
+                    <div class="upload-item" data-type="social">
+                        <div class="upload-icon">🏥</div>
+                        <div class="upload-label">社保表</div>
+                        <input type="file" id="fileSocial" accept=".xlsx">
+                        <div class="file-status" id="statusSocial">未选择</div>
+                    </div>
+
+                    <div class="upload-item" data-type="tax">
+                        <div class="upload-icon">📊</div>
+                        <div class="upload-label">个税表</div>
+                        <input type="file" id="fileTax" accept=".xlsx">
+                        <div class="file-status" id="statusTax">未选择</div>
+                    </div>
+
+                    <div class="upload-item" data-type="attend">
+                        <div class="upload-icon">📅</div>
+                        <div class="upload-label">考勤表</div>
+                        <input type="file" id="fileAttend" accept=".xlsx">
+                        <div class="file-status" id="statusAttend">未选择</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 生成按钮 -->
+            <section class="form-section action-section">
+                <button id="generateBtn" class="btn-primary" disabled>
+                    🎯 生成工资表
+                </button>
+                <div id="progress" class="progress hidden"></div>
+                <div id="result" class="result hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>⚠️ 所有计算在浏览器本地完成，数据不上传任何服务器</p>
+            <p class="version">v1.0 · 瑞达泽众内部工具</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
